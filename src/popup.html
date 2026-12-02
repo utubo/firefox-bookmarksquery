@@ -5,12 +5,18 @@
 <link rel="stylesheet" href="icons.css">
 <style>
   :root {
-    --bg: #fff;
-    --fg: #000;
-    --accent: #0062fa;
-    --accent-hover: #005dcb;
-    --bg2: #fff;
+    --bg: #f7f6fb;
+    --fg: #180e30;
+    --accent: #764edd;
+    --accent-hover: #5939a8;
+    --bg-input: #fff;
     --bd: #9f9ea1;
+  }
+  body, .header, .main {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    outline: none;
   }
   body {
     background: var(--bg);
@@ -22,7 +28,6 @@
   }
   .page-title {
     line-height: 1rem;
-    margin-bottom: 1em;
   }
   .icon {
     height: 1rem;
@@ -30,31 +35,37 @@
     vertical-align: top;
     width: 1rem;
   }
-  .sub {
-    margin: 1em 0;
+  .main {
+    border-top: 1px solid var(--bd);
+    border-bottom: 1px solid var(--bd);
     max-height: 26em;
-    outline: none;
     overflow-y: auto;
+    padding: 1em 0;
     scrollbar-width: thin;
-    input:last-child {
-      margin-bottom: 2px;
-    }
   }
   label, input, select {
     display: block;
   }
+  label {
+    margin-bottom: -0.8em;
+  }
   input, select {
     appearance: none;
-    background: var(--bg2);
+    background: var(--bg-input);
     border: none;
-    border-radius: .3em;
+    border-radius: .8em;
     box-sizing: border-box;
     color: var(--fg);
-    margin: .2em 0 1em 2px;
+    flex-shrink: 0;
+    margin-left: 2px;
+    margin-right: 2px;
     outline: 1px solid;
     outline-color: var(--bd);
     width: calc(100% - 1em - 4px);
     padding: .5em;
+  }
+  input {
+    line-height: 1.5em;
   }
   input:focus, select:focus {
     outline: 2px solid;
@@ -71,7 +82,7 @@
     }
     option:checked {
       background: var(--accent);
-      color: var(--bg2);
+      color: var(--bg-input);
     }
     option::before {
       background-color: currentColor;
@@ -118,9 +129,9 @@
   #submit {
     background: var(--accent);
     border: none;
-    border-radius: .3em;
+    border-radius: 1em;
     border-color: var(--accent);
-    color: var(--bg2);
+    color: var(--bg-input);
     padding: .5em 1em;
   }
   #submit:hover {
@@ -132,11 +143,11 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #42414d;
-      --fg: #fbfbfe;
-      --accent: #00cadb;
-      --accent-hover: #61dce9;
-      --bg2: #23222b;
+      --bg: #131215;
+      --fg: #f2f0f8;
+      --accent: #b89cff;
+      --accent-hover: #d4c1ff;
+      --bg-input: #252428;
       --bd: #7c7b82;
     }
   }
@@ -147,10 +158,12 @@
     <img src="icon.svg" class="icon"><span class="i18n">extensionName</span>
   </div>
 
-  <label class="i18n" for="title">title</label>
-  <input id="title">
+  <div class="header">
+    <label class="i18n" for="title">title</label>
+    <input id="title">
+  </div>
 
-  <div class="sub" tabindex="-1">
+  <div class="main" tabindex="-1">
     <label class="i18n" for="parent">searchTarget</label>
     <select id="parent" class="q loading" size="4" multiple>
       <option class="i18n all" value="">all</option>
