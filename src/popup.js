@@ -267,7 +267,7 @@ const init = async () => {
   const pre = await browser.runtime.sendMessage({ method: 'pre' });
 
   if (pre.menuItemId === 'bookmarks_query_edit') {
-    byId('submit').textContent = browser.i18n.getMessage('updateRestartRequired');
+    byId('submit').textContent = browser.i18n.getMessage('update');
   }
 
   popupArgs = await browser.runtime.sendMessage({ method: 'get' });

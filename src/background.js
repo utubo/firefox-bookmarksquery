@@ -49,9 +49,7 @@ const createParams = async () => {
   tree[0].title = browser.i18n.getMessage('allBookmarks');
   tree[0].type = 'folder';
   const bookmark = bookmarkId && (await browser.bookmarks.get(bookmarkId))[0] || tree[0];
-  const parentId = bookmark.type === 'folder'
-    ? bookmark.id
-    : bookmark.parentId ?? tree[0].id;
+  const parentId = bookmark.parentId ?? tree[0].id;
   return {
     bookmark: {
       parentId: parentId,

@@ -68,8 +68,11 @@
   "save": {
     "message": "保存"
   },
-  "updateRestartRequired": {
-    "message": "更新(Firefoxの再起動が必要です)"
+  "update": {
+    "message": "更新"
+  },
+  "restartRequired": {
+    "message": "Firefoxの再起動が必要です"
   }
 }
 

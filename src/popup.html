@@ -84,38 +84,6 @@
       background: var(--accent);
       color: var(--bg-input);
     }
-    option::before {
-      background-color: currentColor;
-      content: '';
-      display: inline-block;
-      height: 16px;
-      opacity: .8;
-      margin-right: .5em;
-      vertical-align: top;
-      width: 16px;
-      mask-repeat: no-repeat;
-      mask-position: center;
-      mask-size: contain;
-    }
-    .all::before {
-      mask-image: var(--icon-library);
-    }
-    .history::before {
-      mask-image: var(--icon-history);
-    }
-    .tags::before {
-      mask-image: var(--icon-tags);
-    }
-    .bookmarks::before {
-      mask-image: var(--icon-bookmarks);
-    }
-    .folder::before {
-      width: 32px;
-      mask-image: var(--icon-folder);
-    }
-    .folder[data-open]::before {
-      mask-image: var(--icon-folder-open);
-    }
   }
   .loading option {
     opacity: 0;
@@ -140,6 +108,45 @@
   #submit:focus {
     outline: 4px double;
     outline-color: var(--accent);
+  }
+  #parent > option::before, .warning::before {
+    background-color: currentColor;
+    content: '';
+    display: inline-block;
+    height: 16px;
+    opacity: .8;
+    margin-right: .5em;
+    vertical-align: top;
+    width: 16px;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+  .all::before {
+    mask-image: var(--icon-library);
+  }
+  .history::before {
+    mask-image: var(--icon-history);
+  }
+  .tags::before {
+    mask-image: var(--icon-tags);
+  }
+  .bookmarks::before {
+    mask-image: var(--icon-bookmarks);
+  }
+  .folder::before {
+    width: 32px !important;
+    mask-image: var(--icon-folder);
+  }
+  .folder[data-open]::before {
+    mask-image: var(--icon-folder-open);
+  }
+  .warning::before {
+    mask-image: var(--icon-warning);
+  }
+  .warning {
+    margin-top: .5em;
+    opacity: 0.7;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -197,6 +204,7 @@
 
   <div class="button-container">
     <button id="submit" class="i18n">save</button>
+    <div class="warning i18n">restartRequired</div>
   </div>
 
   <script src="popup.js"></script>

@@ -1,5 +1,5 @@
 icons.css:
 The icon SVG paths in icons.css are derived/modified from Mozilla Firefox
-(history.svg, tag.svg, bookmark.svg, and folder.svg).
+(history.svg, tag.svg, bookmark.svg, warning.svg and folder.svg).
 Licensed under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/).
 

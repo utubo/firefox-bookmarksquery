@@ -68,8 +68,11 @@
   "save": {
     "message": "Save"
   },
-  "updateRestartRequired": {
-    "message": "Update(Restart Firefox to Apply)"
+  "update": {
+    "message": "Update"
+  },
+  "restartRequired": {
+    "message": "Restart Firefox to Apply"
   }
 }
 
