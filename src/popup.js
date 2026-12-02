@@ -17,6 +17,7 @@ const $all = document.getElementsByClassName('q')
 
 // Folder tree
 const TREE_OPEN_KEYS = [' ', 'Enter'];
+const TREE_CLOSE_KEYS = ['Right'];
 
 // NOTE: indent = 0.5 is default padding in CSS.
 const addTree = (tree, f, parentNode = null, indent = 0.5) => {
@@ -26,29 +27,53 @@ const addTree = (tree, f, parentNode = null, indent = 0.5) => {
     o.value = t.id;
     o.id = `p-${t.id}`;
     o.textContent = `${t.title}`;
-    o.className = 'folder';
     o.style.paddingLeft = `${indent}em`;
     o.setAttribute('data-parent', parentNode?.id);
     if (parentNode) {
+      o.className = 'folder';
       o.classList.add('hidden');
+    } else {
+      o.className = 'bookmarks';
     }
     f.appendChild(o);
     addTree(t.children, f, t, indent + 1);
   }
 };
 
-const openTree = id => {
+const openTreeById = id => {
   const t = byId(`p-${id}`);
-  if (!t) return {};
-  if (t.getAttribute('data-open')) return t;
+  if (!t) return;
+  openTree(t);
+  return t;
+};
+
+const openTree = t => {
   t.setAttribute('data-open', true);
+  const id = t.value;
   const children = Array.from($parent.options)
     .filter(option => option.getAttribute('data-parent') === id);
   for (const c of children) {
     c.classList.remove('hidden');
   }
-  openTree(t.getAttribute('data-parent'));
-  return t;
+  openTreeById(t.getAttribute('data-parent'));
+};
+
+const closeTree = t => {
+  t.removeAttribute('data-open');
+  const id = t.value;
+  const children = Array.from($parent.options)
+    .filter(option => option.getAttribute('data-parent') === id);
+  for (const c of children) {
+    c.classList.add('hidden');
+  }
+};
+
+const toggleTree = t => {
+  if (t.getAttribute('data-open')) {
+    closeTree(t);
+  } else {
+    openTree(t);
+  }
 };
 
 const setParentMultiple = b => {
@@ -221,11 +246,19 @@ const onSubmit = async () => {
   close();
 };
 
+const onKeyDown = e => {
+  if (TREE_OPEN_KEYS.includes(e.key)) {
+    openTree(e.target);
+  } else if (TREE_CLOSE_KEYS.includes(e.key)) {
+    closeTree(e.target);
+  }
+};
+
 addEventListener('input', onChangeParams);
 addEventListener('change', onChangeParams);
 $parent.addEventListener('change', onSelectParent);
-$parent.addEventListener('click', e => openTree(e.target.value));
-$parent.addEventListener('keydown', e => TREE_OPEN_KEYS.includes(e.key) && openTree(e.target.value));
+$parent.addEventListener('click', e => toggleTree(e.target));
+$parent.addEventListener('keydown', onKeyDown);
 $parent.addEventListener('focus', () => $parent.parentNode.scrollTo(0, 0));
 byId('submit').addEventListener('click', onSubmit);
 
@@ -255,7 +288,8 @@ const init = async () => {
     setPlacesQuery();
   }
   for (const p of selectedParents) {
-    openTree(p).selected = true;
+    const t = openTreeById(p);
+    if (t) t.selected = true;
   }
   checkTitle();
 

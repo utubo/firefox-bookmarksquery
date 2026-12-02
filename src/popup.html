@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="icons.css">
 <style>
   :root {
     --bg: #fff;
@@ -73,34 +74,36 @@
       color: var(--bg2);
     }
     option::before {
+      background-color: currentColor;
+      content: '';
       display: inline-block;
-      fill: currentColor;
-      -moz-context-properties: fill;
       height: 16px;
       opacity: .8;
-      padding-right: .5em;
-      vertical-align: middle;
+      margin-right: .5em;
+      vertical-align: top;
       width: 16px;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
     }
     .all::before {
-      display: none;
+      mask-image: var(--icon-library);
     }
     .history::before {
-      content: url(chrome://browser/skin/history.svg);
+      mask-image: var(--icon-history);
     }
     .tags::before {
-      content: url(chrome://browser/skin/places/tag.svg);
+      mask-image: var(--icon-tags);
+    }
+    .bookmarks::before {
+      mask-image: var(--icon-bookmarks);
     }
     .folder::before {
       width: 32px;
-      content:
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="context-fill" fill="none" stroke-width="1.5"><path d="M4 4l4 4-4 4"/></svg>')
-        url(chrome://global/skin/icons/folder.svg);
+      mask-image: var(--icon-folder);
     }
     .folder[data-open]::before {
-      content:
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="context-fill" fill="none" stroke-width="1.5"><path d="M2 6l4 4 4-4"/></svg>')
-        url(chrome://global/skin/icons/folder.svg);
+      mask-image: var(--icon-folder-open);
     }
   }
   .loading option {
